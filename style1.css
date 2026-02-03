@@ -1,0 +1,85 @@
+/* * - обращение ко всем тэгам, убираем все отступы и границы */
+*{                                
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+/*изменение подсчета ширины блока*/
+*,*::before,*::after{               
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;   /* изменяет алгорит рассчета, меняет стандартный рассчет на более удобный, влючая в себя значение полей границ, но не внешних отступов */
+}
+/* убираем линии обводки у браузеров */
+:focus,:active{outline: none;}    
+a:focus,a:active{outline: none;}
+/* добавление блочного значения  */
+nav,footer,header,aside{display: block;}    
+/* уравнивают поведение шрифтов и элементов для разных браузеров, запрещают увеличение шрифтом самовольно */
+html, body{                         
+    height: 100%;
+    width: 100%;
+    font-size: 100%;
+    line-height: 1;
+    font-size: 14px;
+    -ms-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+/* наследование семейства шрифтов  */
+input,button,textarea{font-family: inherit;} 
+/*  убирает особенности браузеров */
+input::-ms-clear{display: none;}         /* убирает крестик exploer  */
+button{cursor: pointer;}                 /* убирают лишние отступы firefox */
+button::-moz-focus-inner{padding: 0;border: 0;}
+a, a:visited{text-decoration: none;}
+a:hover{text-decoration: none;}
+ul li{list-style: none;}
+img{vertical-align: top;}
+/* обнуление заголовков */
+h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: 400;}
+/*--------------------------------------------------------------------------*/
+
+body{
+    padding: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.block{
+    border: 4px solid #000;
+    max-width: 800px;
+    margin: 0px auto;
+    height: 1500px;
+    position: relative;     /* добавляется для позиционирования absolute значений */
+}
+
+.block div{ 
+    line-height: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.block_1{
+    background-color: yellow;
+    position: sticky;       /* наделяем блок свойством static и fixed  */
+    top: 0;         /* при скроле элемент перемещается вместе со страницей */
+}
+
+.block_2{
+    background-color: blueviolet;
+    position: fixed;  /* вырывает элемент, как и absolute, но фиксируется по окну браузера, независимо от родителя */
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.block_3{
+    background-color: aqua;
+}
+
+.block_4{
+    background-color: red;
+    position: sticky;       
+    top: 0;
+}
